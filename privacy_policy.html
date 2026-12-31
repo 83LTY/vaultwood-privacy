@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaultwood — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #161c23;
+      --card: #242b33;
+      --text: #f3f4f6;
+      --muted: #cbd5e1;
+      --accent: #c08a3e;
+      --border: #334155;
+      --code-bg: #1c2128;
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 { margin-top: 0; color: var(--accent); font-size: 1.85rem; }
+    h2 { margin-top: 28px; font-size: 1.2rem; color: var(--text); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { margin-top: 18px; font-size: 1.02rem; color: var(--accent); }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    a { color: var(--accent); }
+    code {
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 0.92em;
+    }
+    ul { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    .meta { font-size: 0.92rem; color: var(--muted); margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vaultwood Privacy Policy</h1>
+    <p class="meta"><strong>Effective Date:</strong> December 2026 &nbsp;&bull;&nbsp; <strong>App:</strong> Vaultwood</p>
+
+    <p>
+      Vaultwood is a privacy-first, local-first document scanner, Expiry &amp; Warranty Vault, and Password Vault with Android Autofill.
+      We do not operate user accounts, cloud sync servers, analytics, advertising, or crash-reporting services.
+    </p>
+
+    <h2>1. Data Stored on Your Device</h2>
+    <p>All of your vault contents are stored <strong>on your device</strong> in encrypted form:</p>
+    <ul>
+      <li><strong>Documents, scans, imported PDFs, and thumbnails</strong> are encrypted with AES-256-GCM using a unique random key per document, protected by your vault key.</li>
+      <li><strong>Metadata, notes, OCR text, search indexes, Expiry Vault records, and Warranty Vault records</strong> are stored inside an encrypted local database (<code>sqlite3mc</code>).</li>
+      <li><strong>Password Vault entries, website/app associations, and 2FA (TOTP) authenticator secrets</strong> are encrypted as whole entries with AES-256-GCM using a unique random key per entry, protected by your vault key.</li>
+      <li><strong>Unlock &amp; keys:</strong> Your vault is protected by your <strong>master passphrase</strong> (processed with Argon2id), <strong>hardware-backed biometrics</strong> (Android Keystore <code>CryptoObject</code>), and a <strong>256-bit Recovery Key</strong>. Vaultwood does not use an app unlock PIN.</li>
+      <li><strong>Private Vault (Pro):</strong> Private Vault folders are hidden from standard library listings, search, and notifications. The optional Private Vault PIN is a local screen gate only to help keep items tucked away inside the unlocked app; Private Vault documents are encrypted under your main vault key.</li>
+      <li><strong>On-device processing:</strong> Document OCR and PDF rendering run locally on your device using Google ML Kit and Android's built-in <code>PdfRenderer</code>. Your images, documents, and text are never uploaded to Vaultwood.</li>
+      <li><strong>Device security flags:</strong> Attempt counters, lockout timers, security flags, and reminder schedules are sealed with Android Keystore. By default, reminder notifications use generic lock-screen-safe text without document or product names unless you opt in.</li>
+      <li><strong>System backups disabled:</strong> Android automatic cloud backup and device-to-device transfer are turned off so unusable or unencrypted vault copies are not copied in the background.</li>
+    </ul>
+
+    <h2>2. Android Autofill</h2>
+    <p>
+      When you enable <strong>Vaultwood</strong> as your Android Autofill Service, Vaultwood uses Android's standard
+      <code>AutofillService</code> API only to help you fill and save your own logins on your device.
+    </p>
+
+    <h3>What Autofill reads</h3>
+    <p>When you tap a login field or confirm a save prompt in another app or browser, Android passes Vaultwood:</p>
+    <ul>
+      <li>The requesting app's package name and, for native apps, its signing certificate fingerprint (checked locally on your device to verify the app's identity).</li>
+      <li>The web domain reported by a browser, when available.</li>
+      <li>Form field hints and identifiers for username, email, and password fields. One-time verification codes (TOTP/OTP) are <strong>never</strong> captured by autofill save.</li>
+    </ul>
+
+    <h3>What Autofill never does</h3>
+    <ul>
+      <li>Does <strong>not</strong> run an accessibility service or read your screen in the background.</li>
+      <li>Does <strong>not</strong> reveal entry titles, usernames, domains, or counts before you unlock (the system suggestion shows only <strong>&ldquo;Unlock Vaultwood&rdquo;</strong>).</li>
+      <li>Does <strong>not</strong> automatically trust unverified web domains or apps whose identity cannot be verified.</li>
+      <li>Does <strong>not</strong> log passwords, usernames, domains, 2FA secrets, or entry titles.</li>
+    </ul>
+
+    <h3>Memory handling &amp; keep-unlocked option</h3>
+    <ul>
+      <li>Credentials from a save prompt are held briefly in device memory only (never written to disk unencrypted) and cleared when the request finishes, is cancelled, times out, or when your device locks.</li>
+      <li>By default, Autofill requires unlocking on every fill and save (<strong>Off</strong>). If you choose a <strong>1-minute</strong> or <strong>5-minute</strong> keep-unlocked window in Settings, your vault key stays only in temporary device memory for that window and is cleared on timeout, device lock, manual lock, or app exit.</li>
+      <li>You can turn off Autofill save prompts at any time in Vaultwood <strong>Settings</strong>, or disable Vaultwood as your Autofill Service in Android <strong>Settings</strong>. Doing so never deletes your saved logins.</li>
+    </ul>
+
+    <h2>3. Exports, Sharing &amp; Backups</h2>
+    <ul>
+      <li>When you choose to create an encrypted <strong><code>.vaultwood</code></strong> backup, Vaultwood saves it only to the storage location you pick. For backward compatibility, Vaultwood can also restore legacy encrypted <strong><code>.docpocket</code></strong> backups.</li>
+      <li>When you export a PDF, image, or unencrypted ZIP (&ldquo;Export All&rdquo;), the file is created only where you choose. Passwords and 2FA secrets are excluded from Export All by default unless you explicitly opt in for that export after confirming the plaintext warning.</li>
+      <li>Temporary files used for the Android Share Sheet are cleared automatically after sharing, on vault lock, and on app startup.</li>
+    </ul>
+
+    <h2>4. Network Access, Purchases &amp; App Updates</h2>
+    <p>
+      Your vault data stays encrypted on your device &mdash; Vaultwood has no servers, no cloud sync, no analytics, and no advertising SDKs.
+      The app uses network access <strong>only</strong> for:
+    </p>
+    <ul>
+      <li><strong>Google Play Billing &amp; RevenueCat:</strong> If you buy or restore an optional <strong>Vaultwood Pro</strong> subscription (Monthly or Annual), Google Play processes the payment and RevenueCat receives purchase receipt data and an anonymous App User ID solely to confirm whether Pro is active. No documents, filenames, OCR text, logins, 2FA secrets, or personal details are shared with RevenueCat.</li>
+      <li><strong>Google Play In-App Updates:</strong> Used to check whether a newer version of Vaultwood is available on Google Play. No vault data is accessed or transmitted.</li>
+    </ul>
+
+    <h2>5. Zero-Knowledge Recovery &amp; Security Boundaries</h2>
+    <ul>
+      <li><strong>No password reset server:</strong> Because Vaultwood has no servers and cannot see your passphrase or Recovery Key, we cannot recover your vault if you lose both your master passphrase and your Recovery Key.</li>
+      <li><strong>Security boundaries:</strong> Vaultwood is designed to protect against lost or stolen devices, unauthorised local file reads, cloud breaches, screenshots (<code>FLAG_SECURE</code> on sensitive screens), and accidental notification or backup leaks. No mobile app can fully defend against someone with live root access to an already-unlocked device or malicious apps granted Android Accessibility access.</li>
+    </ul>
+
+    <h2>6. Contact</h2>
+    <p>
+      For privacy questions or support, contact:
+      <a href="mailto:support@vaultwood.app"><strong>support@vaultwood.app</strong></a>.
+    </p>
+  </main>
+</body>
+</html>
